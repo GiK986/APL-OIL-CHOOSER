@@ -6,7 +6,7 @@ import { useOlyslagerResource } from "@/hooks/use-olyslager-resource";
 import { useBrandPreference } from "@/hooks/use-brand-preference";
 import { VehicleSidebarCard } from "@/components/results/vehicle-sidebar-card";
 import { ComponentAccordion } from "@/components/results/component-accordion";
-import { BrandSwitch } from "@/components/results/brand-switch";
+import { BRAND_LABELS, BrandSwitch } from "@/components/results/brand-switch";
 import { RecommendationDisclaimer } from "@/components/results/recommendation-disclaimer";
 import { Accordion } from "@/components/ui/accordion";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,11 +48,21 @@ function ResultsBody({
 }) {
   const t = useTranslations("Results");
   const tc = useTranslations("Common");
-  const { data, loading, error, retry } = useOlyslagerResource<Recommendation>(url);
+  const { data, loading, error, notFound, retry } = useOlyslagerResource<Recommendation>(url);
 
   useEffect(() => {
     if (data) onLoaded?.(data);
   }, [data, onLoaded]);
+
+  // Not every vehicle is in every brand's dataset (e.g. Fuchs has no marine or
+  // classic cars), so a 404 means "nothing from this brand", not a failure.
+  if (notFound) {
+    return (
+      <Alert>
+        <AlertDescription>{t("noBrandRecommendations", { brand: BRAND_LABELS[brand] })}</AlertDescription>
+      </Alert>
+    );
+  }
 
   if (error) {
     return (

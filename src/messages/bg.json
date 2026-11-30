@@ -59,7 +59,8 @@
     "typeLabel": "Тип",
     "yearOfConstructionLabel": "Година на производство",
     "fuelLabel": "Гориво",
-    "brandSwitchLabel": "Марка продукти"
+    "brandSwitchLabel": "Марка продукти",
+    "noBrandRecommendations": "Няма препоръки на {brand} за това превозно средство. Изберете друга марка продукти."
   },
   "Common": {
     "loading": "Зареждане...",

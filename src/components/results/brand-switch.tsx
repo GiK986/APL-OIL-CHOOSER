@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ENABLED_BRANDS, type Brand } from "@/lib/olyslager/brand";
 
 // Brand names are proper nouns — deliberately not translated.
-const BRAND_LABELS: Record<Brand, string> = {
+export const BRAND_LABELS: Record<Brand, string> = {
   fuchs: "Fuchs",
   eurol: "Eurol",
 };

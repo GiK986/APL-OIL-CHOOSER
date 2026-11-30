@@ -3,18 +3,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BRANDS, DEFAULT_BRAND, ENABLED_BRANDS, parseBrand } from "./brand.ts";
 
-test("BRANDS lists every configured brand; only eurol is enabled and it is the default", () => {
+test("BRANDS lists every configured brand; both are enabled and eurol is the default", () => {
   assert.deepEqual([...BRANDS], ["fuchs", "eurol"]);
-  assert.deepEqual([...ENABLED_BRANDS], ["eurol"]);
+  assert.deepEqual([...ENABLED_BRANDS], ["fuchs", "eurol"]);
   assert.equal(DEFAULT_BRAND, "eurol");
 });
 
-test("parseBrand accepts an enabled brand id", () => {
+test("parseBrand accepts every enabled brand id", () => {
   assert.equal(parseBrand("eurol"), "eurol");
-});
-
-test("parseBrand rejects fuchs while it is disabled", () => {
-  assert.equal(parseBrand("fuchs"), null);
+  assert.equal(parseBrand("fuchs"), "fuchs");
 });
 
 test("parseBrand rejects other casing, unknown ids and non-strings", () => {

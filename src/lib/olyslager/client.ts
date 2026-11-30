@@ -91,8 +91,7 @@ function sortRecommendation(rec: Recommendation): Recommendation {
 // Vehicle navigation (categories → makes → models → types, plus free-text
 // search) runs against a single dataset. Vehicle ids are shared across our
 // Olyslager datasets, so its typeId is valid for every brand's recommendations.
-// Temporarily Eurol: the Fuchs subscription key returns 401 since 2026-10-20
-// (see ENABLED_BRANDS in ./brand). Switch back to "fuchs" once it works.
+// Eurol, because its dataset has the most categories (Fuchs lacks 9, 31, 32).
 const NAVIGATION_BRAND: Brand = "eurol";
 
 export const olyslager = {

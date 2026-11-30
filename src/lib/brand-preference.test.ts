@@ -38,9 +38,9 @@ test("round-trips eurol under the documented key", () => {
   assert.equal(getBrandPreference(), "eurol");
 });
 
-test("a stored fuchs preference falls back to eurol while fuchs is disabled", () => {
-  localStorage.setItem(BRAND_STORAGE_KEY, "fuchs");
-  assert.equal(getBrandPreference(), "eurol");
+test("round-trips fuchs", () => {
+  setBrandPreference("fuchs");
+  assert.equal(getBrandPreference(), "fuchs");
 });
 
 test("falls back to eurol for garbage or differently-cased stored values", () => {

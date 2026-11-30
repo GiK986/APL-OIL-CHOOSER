@@ -59,7 +59,8 @@
     "typeLabel": "Type",
     "yearOfConstructionLabel": "Year of construction",
     "fuelLabel": "Fuel",
-    "brandSwitchLabel": "Product brand"
+    "brandSwitchLabel": "Product brand",
+    "noBrandRecommendations": "No {brand} recommendations available for this vehicle. Please choose another product brand."
   },
   "Common": {
     "loading": "Loading...",
