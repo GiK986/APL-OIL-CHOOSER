@@ -9,10 +9,10 @@ import {
 test("Fuchs searches by utility number (searchFilter 4)", () => {
   const message = buildOpenArticleListMessage("CP1003290", "fuchs");
   assert.deepEqual(JSON.parse(message), {
+    sourceId: "TMNOVA",
     openArticleList: {
       direct: { query: "CP1003290", searchFilter: 4 },
       inModal: true,
-      useNewModal: true,
     },
   });
 });
@@ -20,10 +20,10 @@ test("Fuchs searches by utility number (searchFilter 4)", () => {
 test("Eurol searches by manufacturer part number + trade references (searchFilter 97)", () => {
   const message = buildOpenArticleListMessage("E100016", "eurol");
   assert.deepEqual(JSON.parse(message), {
+    sourceId: "TMNOVA",
     openArticleList: {
       direct: { query: "E100016", searchFilter: 97 },
       inModal: true,
-      useNewModal: true,
     },
   });
 });

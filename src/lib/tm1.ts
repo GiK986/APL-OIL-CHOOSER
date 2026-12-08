@@ -23,12 +23,15 @@ const SEARCH_FILTER_BY_BRAND: Record<Brand, number> = {
   eurol: 97,
 };
 
+// sourceId: TM1 overwrites any useNewModal we send with a modal type derived
+// from the top-level sourceId. Without one it picks "Morpheus", which renders
+// an empty modal; "TMNOVA" maps to AppModal, which works.
 export function buildOpenArticleListMessage(productCode: string, brand: Brand): string {
   return JSON.stringify({
+    sourceId: "TMNOVA",
     openArticleList: {
       direct: { query: productCode, searchFilter: SEARCH_FILTER_BY_BRAND[brand] },
       inModal: true,
-      useNewModal: true,
     },
   });
 }
